@@ -2,16 +2,18 @@ from flask import Flask, render_template, request, redirect, url_for, session,fl
 from flask_mysqldb import MySQL
 from flask_sqlalchemy import SQLAlchemy
 import MySQLdb.cursors
+import os
 import re 
 
 app = Flask(__name__)
-app.secret_key = 'hemaaai12341234'
+app.secret_key = os.environ.get('SECRET_KEY', 'dev-only-change-me')
 
-# Enter your database connection details below
-app.config['MYSQL_HOST'] = ''
-app.config['MYSQL_USER'] = 'hemaa_ai'
-app.config['MYSQL_PASSWORD'] = 'hemaa1234' 
-app.config['MYSQL_DB'] = 'login_user'
+# Database connection details come from environment variables.
+# Set MYSQL_HOST, MYSQL_USER, MYSQL_PASSWORD and MYSQL_DB before running the app.
+app.config['MYSQL_HOST'] = os.environ.get('MYSQL_HOST', 'localhost')
+app.config['MYSQL_USER'] = os.environ.get('MYSQL_USER', '')
+app.config['MYSQL_PASSWORD'] = os.environ.get('MYSQL_PASSWORD', '')
+app.config['MYSQL_DB'] = os.environ.get('MYSQL_DB', 'login_user')
 
 mysql = MySQL(app)
 
